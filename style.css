@@ -1,0 +1,169 @@
+/* Shared colors, typography, and predictable sizing. */
+:root {
+  color-scheme: light;
+  --paper: #f5f4ef;
+  --surface: #fffefa;
+  --ink: #1d2c37;
+  --muted: #4c5d66;
+  --line: #d6ddd9;
+  --blue: #2d506b;
+  --focus: #23648a;
+  font-family: Vazirmatn, Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.65; }
+h1, h2, h3, p, dl, dd { margin: 0; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .7; }
+a { color: var(--blue); text-underline-offset: .22em; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* Visually hidden labels remain available to assistive technology. */
+.visually-hidden, .units input, .icon-library {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Inline SVGs share rounded strokes and inherit the surrounding color. */
+.icon {
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Center the app and separate its header and attribution with thin rules. */
+.shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 24px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand-mark { display: grid; place-items: center; width: 43px; height: 43px; color: #ffecbf; background: var(--blue); border-radius: 9px; }
+.brand-mark .icon { width: 30px; height: 30px; }
+h1 { font-size: clamp(1.25rem, 3vw, 1.65rem); font-weight: 800; }
+footer { margin-top: 30px; padding-block: 14px 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+
+/* Native radio controls provide keyboard navigation for temperature units. */
+.units { display: flex; gap: 2px; margin: 0; min-inline-size: 0; border: 1px solid var(--line); border-radius: 8px; padding: 3px; background: var(--surface); }
+.units span { display: block; padding: 5px 10px; border-radius: 5px; font-size: .82rem; cursor: pointer; }
+.units span:hover { background: #e7eef1; }
+.units input:checked + span { background: var(--blue); color: white; }
+.units input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Keep the primary form prominent and its input flexible at narrow widths. */
+.search-panel { margin-block: 23px 20px; }
+#search-label { display: block; margin-bottom: 7px; font-weight: 700; }
+.search-row { display: flex; gap: 8px; }
+.search-row input { flex: 1; min-inline-size: 0; padding: 10px 13px; border: 1px solid #aebcbf; border-radius: 7px; background: var(--surface); color: var(--ink); }
+.search-row input:placeholder-shown { direction: rtl; }
+.search-row input::placeholder { color: var(--muted); }
+.search-row input[aria-invalid="true"] { border-color: #9e3b2d; }
+.primary { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 46px; padding: 8px 16px; border: 1px solid transparent; border-radius: 7px; background: var(--blue); color: #fff; font-weight: 600; }
+.primary:hover:not(:disabled) { background: #203d56; }
+.primary .icon { width: 20px; height: 20px; stroke-width: 3; }
+
+/* Recent locations wrap as buttons, with room for disambiguating details. */
+.recent { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 12px; margin-top: 13px; }
+.recent h2, .results h2 { font-size: .9rem; }
+.recent-list { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.recent button, .results button { max-width: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-align: start; overflow-wrap: anywhere; }
+.recent button { padding: 5px 9px; font-size: .82rem; }
+.recent button:hover:not(:disabled), .results button:hover:not(:disabled) { background: #eaf0f2; border-color: #91a6b0; }
+
+/* Search feedback and listed matches stay together near the form. */
+.message:not(:empty) { margin-top: 12px; padding: 8px 12px; border-inline-start: 3px solid var(--blue); background: #e8eef2; border-radius: 4px; font-size: .9rem; }
+.message.error { border-color: #9e3b2d; background: #faeae3; color: #792d24; }
+.results { margin-top: 16px; }
+.results ul { display: grid; gap: 6px; padding: 0; margin: 7px 0 0; list-style: none; }
+.results button { display: block; width: 100%; padding: 8px 12px; }
+.results small { display: block; color: var(--muted); margin-top: 2px; }
+
+/* A quiet introductory panel occupies the weather area before a search. */
+.empty { display: flex; align-items: center; gap: 18px; padding: 24px; background: #e9eff1; border: 1px solid #d5e0e4; border-radius: 10px; }
+.empty .icon { width: 54px; height: 54px; color: var(--blue); }
+.empty h2 { font-size: 1.1rem; }
+.empty p { margin-top: 3px; color: var(--muted); font-size: .92rem; }
+
+/* The current card sets its own day or night palette for all children. */
+.current {
+  --detail: #344f60;
+  --divider: #a9bdc7;
+  --weather-icon: #855619;
+  background: #dceaf0;
+  color: #152f42;
+  border-radius: 12px;
+  padding: clamp(16px, 3vw, 30px);
+}
+.current.night { --detail: #d3e2ef; --divider: #658098; --weather-icon: #f8db94; color: #f6f9fc; background: #21374f; }
+.current :focus-visible { outline-color: currentColor; }
+.current-main { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px 24px; }
+.location { min-width: 0; overflow-wrap: anywhere; }
+.location h2 { font-size: clamp(1.6rem, 4vw, 2.45rem); line-height: 1.25; margin-block: 3px; }
+.current-label, #country, .metrics dt { color: var(--detail); font-size: .9rem; }
+.condition { display: flex; align-items: center; gap: clamp(8px, 2vw, 24px); }
+.current-icon { width: clamp(54px, 9vw, 104px); height: clamp(54px, 9vw, 104px); color: var(--weather-icon); stroke-width: 1.65; }
+.temperature { font-size: clamp(2.2rem, 5vw, 3.9rem); font-weight: 800; line-height: 1.2; text-align: right; }
+#description { color: var(--detail); font-weight: 600; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 19px; padding-top: 14px; border-top: 1px solid var(--divider); }
+.metrics dd { margin-top: 2px; font-weight: 700; overflow-wrap: anywhere; }
+
+/* Retrieval information distinguishes a normal cache hit from stale data. */
+.data-age { margin-top: 7px; color: var(--muted); font-size: .84rem; }
+.data-age.stale { color: #792d24; font-weight: 700; }
+
+/* Order the forecast from right to left, using compact labeled readings. */
+.forecast { margin-top: 19px; }
+.forecast h2 { margin-bottom: 10px; font-size: 1.2rem; }
+.forecast ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; list-style: none; padding: 0; margin: 0; }
+.day { padding: 11px 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.day:first-child { border-color: #99b4c3; background: #edf3f5; }
+.day h3 { font-size: .9rem; text-align: center; }
+.day .icon { width: 38px; height: 38px; margin: 3px auto 7px; color: var(--blue); }
+.daily-metrics { border-top: 1px solid var(--line); padding-top: 5px; font-size: .82rem; }
+.daily-metrics div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 4px; }
+.daily-metrics dt { color: var(--muted); }
+.daily-metrics dd { font-weight: 700; }
+
+/* Use two balanced rows where seven full forecast cards become too narrow. */
+@media (width < 900px) {
+  .forecast ol { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .day { grid-column: span 3; }
+  .day:nth-child(n + 5) { grid-column: span 4; }
+}
+
+/* Below 600px, stack all seven cards and keep each day's readings together. */
+@media (width < 600px) {
+  .shell { width: calc(100% - 32px); }
+  .masthead { padding-block: 15px; }
+  .search-panel { margin-block: 16px; }
+  .primary { padding-inline: 9px; }
+  .empty { align-items: flex-start; gap: 10px; padding: 14px; }
+  .empty .icon { width: 40px; height: 40px; }
+  .metrics { gap: 8px; }
+  .metrics dt { font-size: .8rem; }
+  .metrics dd { font-size: .88rem; }
+  .forecast ol { grid-template-columns: minmax(0, 1fr); }
+  .day, .day:nth-child(n + 5) { grid-column: auto; }
+  .day { display: grid; grid-template-columns: minmax(66px, 1fr) 40px minmax(88px, 1.3fr); align-items: center; gap: 9px; padding-inline: 12px; }
+  .day h3 { text-align: start; }
+  .day .icon { margin: 0; }
+  .daily-metrics { border-top: 0; border-inline-start: 1px solid var(--line); padding-block: 0; padding-inline-start: 9px; }
+}
