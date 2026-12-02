@@ -3,44 +3,79 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17212c">
+  <meta name="theme-color" content="#14154c">
   <title>هوای شهر من</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23203241'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f8db94'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%232d43b7' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffda59' d='M7 2h2v3h3v2h2v2h-2v2H9v3H7v-3H4V9H2V7h2V5h3z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Changa:wght@700;800&amp;family=Vazirmatn:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Shared line artwork for the current weather and forecast. -->
+  <!-- Original stepped 24-pixel artwork, shared by the readout and forecast. -->
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <g id="sun"><circle cx="24" cy="24" r="8"/><path d="M24 7v4m0 26v4M7 24h4m26 0h4M12 12l3 3m18 18 3 3m0-24-3 3M15 33l-3 3"/></g>
-      <g id="cloud"><path d="M13 31a7 7 0 0 1-1-14 11 11 0 0 1 21-1 7.5 7.5 0 1 1 3 15Z"/></g>
-      <g id="flake"><path d="M0-3v6m-2.6-4.5 5.2 3m0-3-5.2 3"/></g>
+      <g id="pixel-sun">
+        <path fill="#081039" d="M10 1h4v3h2v2h2V4h3v3h-2v3h4v4h-4v3h2v3h-3v-2h-3v5h-5v-4H7v2H4v-3h2v-3H1v-5h4V7H3V4h4v3h3z"/>
+        <path fill="#ffb02e" d="M11 2h2v4h-2zM19 5h1v2h-2V6h1zM20 11h2v2h-3v-2zM18 18h2v1h-2zM11 19h2v3h-2zM5 18h2v2H5zM2 11h3v2H2zM4 5h2v2H4z"/>
+        <path fill="#ffd451" d="M10 6h4v1h2v2h1v5h-1v2h-2v1h-4v-1H8v-2H7V9h1V7h2z"/>
+        <path fill="#fff19b" d="M10 8h4v2h-4v2H9V9h1z"/>
+        <path fill="#f79531" d="M15 12h2v2h-1v2h-2v1h-4v-1h4v-2h1z"/>
+      </g>
+      <g id="pixel-cloud">
+        <path fill="#081039" d="M8 6h7v1h3v2h2v2h2v2h1v4h-1v2h-3v1H5v-1H2v-1H1v-5h1v-2h3V9h1V7h2z"/>
+        <path fill="#d1dff0" d="M8 7h7v1h2v2h2v2h2v2h1v3h-1v1h-3v1H5v-1H3v-1H2v-3h1v-2h3v-2h1V8h1z"/>
+        <path fill="#f4f7ff" d="M9 8h5v1h-5v1H8v2H6v1H4v2H3v-1h1v-2h2v-2h1V9h2z"/>
+        <path fill="#8299bb" d="M20 14h2v3h-1v1h-3v1H5v-1H3v-1h14v-1h3z"/>
+      </g>
+      <g id="pixel-drop">
+        <path fill="#081039" d="M2 0h2v3H3v2H0V3h1V1h1z"/>
+        <path fill="#66e5ff" d="M2 1h1v2H2v1H1V3h1z"/>
+      </g>
+      <g id="pixel-flake">
+        <path fill="#081039" d="M1 0h3v1h1v3H4v1H1V4H0V1h1z"/>
+        <path fill="#f3f9ff" d="M2 1h1v1h1v1H3v1H2V3H1V2h1z"/>
+      </g>
     </defs>
-    <symbol id="icon-clear" viewBox="0 0 48 48"><use href="#sun"/></symbol>
-    <symbol id="icon-moon" viewBox="0 0 48 48"><path d="M37 29A16 16 0 0 1 19 10a15 15 0 1 0 18 19ZM35 10v8m-4-4h8"/></symbol>
-    <symbol id="icon-partly" viewBox="0 0 48 48"><path d="M12 25a7 7 0 1 1 11-7M17 7v3M5 19h3m1-8 2 2m13 0 2-2"/><use href="#cloud" transform="translate(2 10)"/></symbol>
-    <symbol id="icon-cloud" viewBox="0 0 48 48"><use href="#cloud" transform="translate(0 3)"/></symbol>
-    <symbol id="icon-fog" viewBox="0 0 48 48"><use href="#cloud" transform="translate(5 0) scale(.8)"/><path d="M9 31h30M13 37h22"/></symbol>
-    <symbol id="icon-drizzle" viewBox="0 0 48 48"><use href="#cloud"/><path d="m18 36-1 2m8-2-1 2m8-2-1 2"/></symbol>
-    <symbol id="icon-rain" viewBox="0 0 48 48"><use href="#cloud"/><path d="m16 35-3 6m12-6-3 6m12-6-3 6"/></symbol>
-    <symbol id="icon-snow" viewBox="0 0 48 48"><use href="#cloud"/><use href="#flake" x="17" y="38"/><use href="#flake" x="31" y="38"/></symbol>
-    <symbol id="icon-showers" viewBox="0 0 48 48"><use href="#cloud"/><path d="m13 34-4 7m12-7-4 9m12-9-4 7m12-7-4 9"/></symbol>
-    <symbol id="icon-snow-showers" viewBox="0 0 48 48"><use href="#cloud"/><use href="#flake" x="13" y="38"/><use href="#flake" x="24" y="41"/><use href="#flake" x="35" y="38"/></symbol>
-    <symbol id="icon-thunder" viewBox="0 0 48 48"><use href="#cloud"/><path d="m25 31-5 7h8l-5 7"/></symbol>
-    <symbol id="icon-unknown" viewBox="0 0 48 48"><circle cx="24" cy="24" r="15"/><path d="M20 20a4 4 0 1 1 6 3.5c-1.6 1-2 2-2 3.5m0 5h.01"/></symbol>
-    <symbol id="icon-search" viewBox="0 0 48 48"><circle cx="21" cy="21" r="11"/><path d="m29 29 10 10"/></symbol>
+    <symbol id="icon-clear" viewBox="0 0 24 24"><use href="#pixel-sun"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path fill="#081039" d="M9 2h6v3h-2v6h1v2h2v1h4v-1h3v4h-1v2h-2v2h-2v1H9v-1H6v-2H4v-2H3V9h1V7h2V5h3z"/>
+      <path fill="#ffe17b" d="M9 3h4v1h-2v7h1v2h2v2h6v-1h2v2h-1v2h-2v2h-2v1H9v-1H6v-2H5v-2H4V9h1V7h2V5h2z"/>
+      <path fill="#ffac46" d="M19 17h2v1h-2v2h-2v1H9v-2h7v-1h3z"/>
+      <path fill="#fff7c0" d="M18 3h1v2h2v1h-2v2h-1V6h-2V5h2z"/>
+    </symbol>
+    <symbol id="icon-partly" viewBox="0 0 24 24"><use href="#pixel-sun" transform="translate(6 0) scale(.75)"/><use href="#pixel-cloud" transform="translate(0 5) scale(.82)"/></symbol>
+    <symbol id="icon-cloud" viewBox="0 0 24 24"><use href="#pixel-cloud" transform="translate(0 1)"/></symbol>
+    <symbol id="icon-fog" viewBox="0 0 24 24">
+      <use href="#pixel-cloud" transform="translate(2 0) scale(.83)"/>
+      <path fill="#081039" d="M1 15h22v4H2v-2H1zm3 4h16v4H4z"/>
+      <path fill="#c8dce9" d="M2 16h20v2H2zm3 4h14v2H5z"/>
+    </symbol>
+    <symbol id="icon-drizzle" viewBox="0 0 24 24"><use href="#pixel-cloud" transform="translate(2 0) scale(.86)"/><use href="#pixel-drop" x="6" y="17"/><use href="#pixel-drop" x="14" y="18"/></symbol>
+    <symbol id="icon-rain" viewBox="0 0 24 24"><use href="#pixel-cloud" transform="translate(1 0) scale(.9)"/><use href="#pixel-drop" x="4" y="17"/><use href="#pixel-drop" x="10" y="18"/><use href="#pixel-drop" x="17" y="17"/></symbol>
+    <symbol id="icon-snow" viewBox="0 0 24 24"><use href="#pixel-cloud" transform="translate(2 0) scale(.86)"/><use href="#pixel-flake" x="5" y="18"/><use href="#pixel-flake" x="15" y="17"/></symbol>
+    <symbol id="icon-showers" viewBox="0 0 24 24">
+      <use href="#pixel-cloud" transform="translate(2 0) scale(.86)"/>
+      <path fill="#081039" d="M6 17h5v3H9v2H7v2H2v-3h2v-2h2zm9 0h5v3h-2v2h-2v2h-5v-3h2v-2h2z"/>
+      <path fill="#66e5ff" d="M7 18h3v1H8v2H6v2H3v-1h2v-2h2zm9 0h3v1h-2v2h-2v2h-3v-1h2v-2h2z"/>
+    </symbol>
+    <symbol id="icon-snow-showers" viewBox="0 0 24 24"><use href="#pixel-cloud" transform="translate(1 0) scale(.9)"/><use href="#pixel-flake" x="3" y="17"/><use href="#pixel-flake" x="10" y="19"/><use href="#pixel-flake" x="17" y="17"/></symbol>
+    <symbol id="icon-thunder" viewBox="0 0 24 24">
+      <use href="#pixel-cloud" transform="translate(1 0) scale(.9)"/>
+      <path fill="#081039" d="M11 13h8v3h-2v2h2v3h-3v2h-3v1H9v-3h2v-2H8v-3h3z"/>
+      <path fill="#ffd451" d="M12 14h6v1h-2v2h-2v2h4v1h-3v2h-3v1h-2v-1h2v-4H9v-1h3z"/>
+    </symbol>
+    <symbol id="icon-unknown" viewBox="0 0 24 24">
+      <path fill="#081039" d="M5 2h14v2h3v16h-3v2H5v-2H2V4h3z"/>
+      <path fill="#677ecc" d="M5 3h14v2h2v14h-2v2H5v-2H3V5h2z"/>
+      <path fill="#f2f5ff" d="M8 6h8v2h2v5h-3v2h-4v-3h3v-2H9v2H6V8h2zm3 11h4v3h-4z"/>
+    </symbol>
   </svg>
 
   <div class="shell">
     <header class="masthead">
-      <div class="brand">
-        <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#icon-partly"/></svg></span>
-        <h1>هوای شهر من</h1>
-      </div>
+      <h1>هوای شهر من</h1>
       <fieldset class="units">
         <legend class="visually-hidden">واحد دما</legend>
         <label><input type="radio" name="unit" value="C" checked><span>سلسیوس</span></label>
@@ -54,10 +89,7 @@
           <label id="search-label" for="city-query">جست‌وجوی شهر</label>
           <div class="search-row">
             <input id="city-query" name="city" type="search" dir="auto" placeholder="نام شهر، مثلاً تبریز" autocomplete="off" aria-describedby="message">
-            <button id="submit" class="primary" type="submit">
-              <svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg>
-              جست‌وجو
-            </button>
+            <button id="submit" class="primary" type="submit">جست‌وجو</button>
           </div>
         </form>
 
@@ -77,23 +109,23 @@
         <svg class="icon" aria-hidden="true"><use href="#icon-partly"/></svg>
         <div>
           <h2 id="empty-title">هوای کدام شهر را می‌خواهید؟</h2>
-          <p>نام شهر را به فارسی یا انگلیسی وارد کنید تا هوای فعلی و پیش‌بینی هفت روز را ببینید.</p>
+          <p>نام شهر را به فارسی یا انگلیسی وارد کنید.</p>
         </div>
       </section>
 
       <div id="weather" hidden>
         <section id="current" class="current" aria-labelledby="current-title">
-          <header class="station-heading">
+          <header class="broadcast-band">
+            <p class="segment">هوای فعلی</p>
             <div class="location">
               <h2 id="current-title" tabindex="-1"><bdi id="city-name"></bdi></h2>
               <p><bdi id="country"></bdi></p>
             </div>
-            <p class="station-mode">هوای فعلی</p>
           </header>
-          <div class="current-main">
+          <div class="conditions-screen">
             <div class="condition">
               <svg class="icon current-icon" aria-hidden="true"><use id="current-icon"/></svg>
-              <div>
+              <div class="reading">
                 <p id="temperature" class="temperature" dir="ltr"></p>
                 <p id="description"></p>
               </div>
@@ -104,21 +136,24 @@
               <div><dt>سرعت باد</dt><dd id="wind"></dd></div>
             </dl>
           </div>
+          <p id="data-age" class="data-age"></p>
         </section>
-        <p id="data-age" class="data-age"></p>
 
         <section class="forecast" aria-labelledby="forecast-title">
-          <h2 id="forecast-title">پیش‌بینی هفت روز</h2>
+          <header class="broadcast-band"><h2 id="forecast-title" class="segment">پیش‌بینی هفت روز</h2></header>
           <ol id="forecast-list"></ol>
         </section>
         <template id="day-template">
           <li class="day">
             <h3><time></time></h3>
-            <svg class="icon" role="img"><use/></svg>
+            <div class="day-condition">
+              <svg class="icon" role="img"><use/></svg>
+              <p class="day-description" aria-hidden="true"></p>
+            </div>
             <dl class="daily-metrics">
-              <div><dt>بیشینه</dt><dd><bdi class="maximum" dir="ltr"></bdi></dd></div>
+              <div class="high"><dt>بیشینه</dt><dd><bdi class="maximum" dir="ltr"></bdi></dd></div>
               <div><dt>کمینه</dt><dd><bdi class="minimum" dir="ltr"></bdi></dd></div>
-              <div><dt>بارش</dt><dd><bdi class="precipitation" dir="ltr"></bdi></dd></div>
+              <div class="rain-chance"><dt>احتمال بارش</dt><dd><bdi class="precipitation" dir="ltr"></bdi></dd></div>
             </dl>
           </li>
         </template>

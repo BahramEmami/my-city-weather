@@ -1,169 +1,183 @@
-/* The station housing uses dark enamel, pale labels, and one amber signal color. */
+/* A station palette of television blue, chroma yellow, and a copper signal ramp. */
 :root {
   color-scheme: dark;
-  --case: #17212c;
-  --panel: #202e3a;
-  --black: #121b25;
-  --line: #566a76;
-  --ink: #edf2eb;
-  --muted: #becdd0;
-  --amber: #ffdb82;
+  --canvas: #14154c;
+  --cobalt: #293ba3;
+  --deep: #202769;
+  --edge: #9eb4ff;
+  --black: #0c1138;
+  --ink: #fffdf6;
+  --muted: #d3ddff;
+  --yellow: #ffea65;
+  --orange: #ed963d;
+  --dither: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath fill='%231f153d' fill-opacity='.16' d='M0 0h2v1H0zM5 2h2v1H5zM2 4h2v1H2zM6 6h2v1H6z'/%3E%3C/svg%3E");
   font-family: Vazirmatn, Tahoma, sans-serif;
   color: var(--ink);
-  background: var(--case);
+  background: var(--canvas);
 }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; line-height: 1.65; }
+body { margin: 0; min-height: 100vh; line-height: 1.5; }
 h1, h2, h3, p, dl, dd { margin: 0; }
 button, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .7; }
 a { color: inherit; text-underline-offset: .22em; }
-a:hover { color: var(--amber); }
-:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+a:hover { color: var(--yellow); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
 [hidden] { display: none !important; }
-::selection { color: var(--black); background: var(--amber); }
+::selection { color: var(--black); background: var(--yellow); }
 
-/* Keep SVG symbols and control labels available without taking up layout space. */
-.visually-hidden, .units input, .icon-library { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-.icon { display: block; flex: none; inline-size: 24px; block-size: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+/* Let the filled SVG artwork keep its intentionally stepped pixel edges. */
+.visually-hidden, .units input, .icon-library { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.icon { display: block; flex: none; width: 64px; height: 64px; shape-rendering: crispEdges; }
 
-/* Frame the title and two-position temperature control with a single horizontal rule. */
-.shell { width: min(1056px, calc(100% - 88px)); margin-inline: auto; }
-.masthead { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 82px; border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 11px; }
-.brand-mark { display: grid; place-items: center; width: 40px; height: 40px; color: var(--amber); background: var(--black); border: 1px solid var(--line); border-radius: 4px; }
-.brand-mark .icon { width: 26px; height: 26px; }
-h1 { font-size: clamp(1.15rem, 3vw, 1.65rem); font-weight: 800; }
-.units { display: flex; margin: 0; min-inline-size: 0; border: 1px solid var(--line); padding: 2px; background: var(--black); border-radius: 4px; }
-.units span { display: block; padding: 6px 11px; color: var(--muted); font-size: .82rem; cursor: pointer; }
-.units span:hover { color: var(--ink); }
-.units input:checked + span { background: var(--amber); color: var(--black); font-weight: 700; }
-.units input:focus-visible + span { outline: 2px solid var(--amber); outline-offset: 2px; }
+/* Station identification and unit selection sit above the bulletin frame. */
+.shell { width: min(1120px, calc(100% - 72px)); margin-inline: auto; padding-top: 21px; }
+.masthead { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 4px solid var(--orange); padding-bottom: 9px; }
+h1 { font-size: clamp(1.3rem, 3.2vw, 2rem); font-weight: 900; line-height: 1.2; text-shadow: 2px 3px var(--black); }
+.units { display: flex; margin: 0; min-inline-size: 0; border: 0; padding: 0; }
+.units span { display: grid; place-items: center; min-height: 42px; padding: 4px 11px; background: var(--deep); border: 1px solid var(--edge); font-size: .83rem; cursor: pointer; }
+.units label + label span { border-inline-start: 0; }
+.units span:hover { background: var(--cobalt); }
+.units input:checked + span { background: var(--yellow); color: var(--black); font-weight: 800; }
+.units input:focus-visible + span { outline: 3px solid var(--yellow); outline-offset: 2px; position: relative; z-index: 1; }
 
-/* Group the city input and its search key into a compact command row. */
-.search-panel { margin-block: 21px 24px; max-inline-size: 36rem; }
-#search-label { display: block; margin-bottom: 5px; font-size: .88rem; font-weight: 700; }
-.search-row { display: flex; gap: 5px; }
-.search-row input { flex: 1; min-inline-size: 0; padding: 8px 11px; border: 1px solid #718690; border-radius: 4px; background: var(--black); color: var(--ink); }
+/* The squared station controls stay distinct from the broadcast graphics. */
+.search-panel { margin-block: 14px 19px; }
+#search-label { display: block; margin-bottom: 4px; font-size: .88rem; font-weight: 800; }
+.search-row { display: flex; max-inline-size: 37rem; gap: 5px; }
+.search-row input { flex: 1; min-inline-size: 0; padding: 8px 11px; border: 2px solid #d3defb; border-radius: 0; background: #eaf0ff; color: var(--black); color-scheme: light; }
 .search-row input:placeholder-shown { direction: rtl; }
-.search-row input::placeholder { color: var(--muted); }
-.search-row input[aria-invalid="true"] { border-color: #ffab99; }
-.primary { display: flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 7px 13px; border: 1px solid transparent; border-radius: 4px; background: var(--amber); color: var(--black); font-weight: 800; }
-.primary:hover:not(:disabled) { background: #ffe8ad; }
-.primary:active:not(:disabled) { background: #ebc46a; }
-.primary .icon { width: 20px; height: 20px; stroke-width: 3; }
-
-/* Wrap history buttons and keep search feedback visible beside the input. */
-.recent { display: flex; align-items: baseline; flex-wrap: wrap; gap: 5px 11px; margin-top: 9px; }
-.recent h2, .results h2 { font-size: .86rem; }
+.search-row input::placeholder { color: #414b72; }
+.search-row input[aria-invalid="true"] { border-color: #ffba97; }
+.primary { min-height: 44px; padding: 6px 16px; border: 2px solid #ffe6bc; background: var(--orange); color: var(--black); font-weight: 900; box-shadow: inset 0 -3px #ab5832; }
+.primary:hover:not(:disabled) { background: #ffc073; }
+.primary:active:not(:disabled) { box-shadow: inset 0 2px #ab5832; }
+.recent { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; }
+.recent h2, .results h2 { font-size: .86rem; font-weight: 800; }
 .recent-list { display: flex; flex-wrap: wrap; gap: 5px; min-width: 0; }
-.recent button, .results button { max-width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 3px; color: var(--ink); text-align: start; overflow-wrap: anywhere; }
-.recent button { min-height: 32px; padding: 3px 8px; font-size: .8rem; }
-.recent button:hover:not(:disabled), .results button:hover:not(:disabled) { border-color: var(--amber); color: var(--amber); }
-.message:not(:empty) { margin-top: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 3px; background: var(--panel); font-size: .86rem; }
-.message.error { border-color: #ba8c84; background: #40272d; color: #ffdbd2; }
-.results { margin-top: 12px; }
-.results ul { display: grid; gap: 5px; padding: 0; margin: 6px 0 0; list-style: none; }
-.results button { display: block; width: 100%; padding: 7px 10px; }
+.recent button, .results button { max-width: 100%; background: var(--deep); border: 1px solid var(--edge); color: var(--ink); text-align: start; overflow-wrap: anywhere; }
+.recent button { min-height: 35px; padding: 3px 8px; font-size: .8rem; }
+.recent button:hover:not(:disabled), .results button:hover:not(:disabled) { background: var(--cobalt); }
+.message:not(:empty) { max-inline-size: 37rem; margin-top: 9px; padding: 7px 10px; border-block: 2px solid var(--edge); background: var(--deep); font-size: .88rem; }
+.message.error { border-color: #ffad7d; background: #602b48; }
+.results { margin-top: 10px; max-inline-size: 37rem; }
+.results ul { display: grid; gap: 5px; padding: 0; margin: 5px 0 0; list-style: none; }
+.results button { display: block; min-height: 44px; width: 100%; padding: 6px 9px; }
 .results small { display: block; color: var(--muted); }
 
-/* The idle station offers one concise instruction at the location of the readout. */
-.empty { display: flex; align-items: center; gap: 20px; padding: clamp(18px, 4vw, 37px); border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
-.empty .icon { width: 53px; height: 53px; color: var(--amber); }
-.empty h2 { font-size: clamp(1.12rem, 2.5vw, 1.55rem); }
-.empty p { margin-top: 4px; color: var(--muted); }
+/* The copper sweep marks a new broadcast segment; the dark edge anchors its text. */
+.broadcast-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 18px;
+  min-height: 52px;
+  padding: 7px clamp(12px, 2vw, 27px);
+  border-top: 3px solid var(--orange);
+  background:
+    linear-gradient(154deg, transparent 62%, #262465 62.25%),
+    linear-gradient(#ac5a28, #793c3e 74%, #623549);
+  text-shadow: 2px 2px var(--black);
+}
+.segment { color: var(--yellow); font-size: clamp(1.14rem, 2.4vw, 1.65rem); font-weight: 900; }
+.location { display: flex; align-items: baseline; justify-content: end; flex-wrap: wrap; gap: 0 12px; min-width: 0; overflow-wrap: anywhere; }
+.location h2 { font-size: clamp(1.2rem, 2.6vw, 1.8rem); font-weight: 900; }
+#country { color: var(--muted); font-size: .88rem; }
 
-/* The display uses pale green by day and a dark phosphor palette at night. */
+/* Let the warm station surround frame a cool, inset weather display. */
 .current {
-  --screen: #cbd9b9;
-  --screen-ink: #1e3529;
-  --screen-muted: #344a3c;
-  --screen-line: #82927d;
-  border: 1px solid var(--line);
-  padding: clamp(10px, 2vw, 18px);
-  border-radius: 6px;
-  background: var(--panel);
+  background: var(--dither), linear-gradient(#522c57 20%, #8b4937);
 }
 .current.night {
-  --screen: #192c2c;
-  --screen-ink: #d3efce;
-  --screen-muted: #b6d2bf;
-  --screen-line: #637d70;
+  background: var(--dither), linear-gradient(#392862 20%, #69404d);
 }
-.station-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px 12px; padding: 2px 6px 11px; }
-.location { display: flex; align-items: baseline; flex-wrap: wrap; min-width: 0; gap: 3px 12px; overflow-wrap: anywhere; }
-.location h2 { font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
-#country, .station-mode { color: var(--muted); font-size: .88rem; }
-.station-mode { color: var(--amber); }
-
-/* Align the main reading beside an inset set of instrument rows. */
-.current-main {
+.conditions-screen, .empty {
+  border: 4px solid;
+  border-color: #91a6fa #536bc7 #242e82 #5869c5;
+  background: var(--cobalt);
+}
+.conditions-screen {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-  gap: clamp(14px, 4vw, 52px);
-  align-items: center;
-  min-height: 183px;
-  padding: clamp(15px, 3.2vw, 32px);
-  border: 1px solid var(--screen-line);
-  border-radius: 3px;
-  background: var(--screen);
-  color: var(--screen-ink);
+  grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+  align-items: stretch;
+  min-height: 185px;
+  margin-inline: 10px;
+  box-shadow: inset 0 2px #536bd5;
 }
-.condition { display: flex; align-items: center; flex-wrap: wrap; gap: 7px clamp(8px, 2vw, 24px); }
-.current-icon { width: clamp(44px, 8vw, 74px); height: clamp(44px, 8vw, 74px); stroke-width: 1.6; }
-.temperature { font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; line-height: 1; text-align: right; }
-#description { margin-top: 5px; font-weight: 600; }
-.metrics { border-block: 1px solid var(--screen-line); }
-.metrics > div { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 12px; padding-block: 6px; }
-.metrics > div + div { border-top: 1px solid var(--screen-line); }
-.metrics dt { color: var(--screen-muted); font-size: .88rem; }
-.metrics dd { text-align: end; overflow-wrap: anywhere; font-weight: 700; }
-.temperature, .metrics dd, .daily-metrics dd { font-variant-numeric: tabular-nums; }
-.data-age { margin-top: 7px; color: var(--muted); font-size: .78rem; }
-.data-age.stale { color: #ffc0af; font-weight: 700; }
+.current.night .conditions-screen { background: #222660; border-color: #6277cb #4c54a2 #191845 #28245e; }
+.empty { display: flex; align-items: center; gap: clamp(12px, 4vw, 34px); padding: clamp(16px, 4vw, 35px); }
+.empty .icon { width: clamp(49px, 10vw, 92px); height: clamp(49px, 10vw, 92px); }
+.empty h2 { color: var(--yellow); font-size: clamp(1.18rem, 3vw, 1.8rem); font-weight: 900; text-shadow: 2px 2px var(--black); }
+.empty p { margin-top: 4px; color: var(--ink); }
 
-/* A continuous seven-column forecast board gives every day the same reading order. */
-.forecast { margin-top: 23px; }
-.forecast h2 { margin-bottom: 8px; font-size: 1.08rem; }
-.forecast ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; margin: 0; padding: 1px; list-style: none; border-radius: 4px; background: var(--line); }
-.day { min-width: 0; background: var(--panel); }
-.day h3 { padding: 5px 8px; border-bottom: 1px solid var(--line); background: #2e4554; font-size: .87rem; text-align: center; }
-.day:first-child h3 { border-color: transparent; background: var(--amber); color: var(--black); }
-.day .icon { width: 37px; height: 37px; margin: 7px auto; color: #bcdce0; }
-.daily-metrics { padding: 0 9px 9px; font-size: .8rem; }
-.daily-metrics div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0 4px; }
-.daily-metrics dt { color: var(--muted); }
-.daily-metrics dd { font-weight: 700; }
-footer { margin-top: 24px; padding-block: 11px 17px; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+/* The main readout puts the weather illustration first and the measurements in a darker bay. */
+.condition { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px clamp(10px, 2vw, 28px); padding: 14px; }
+.current-icon { width: clamp(69px, 11vw, 144px); height: clamp(69px, 11vw, 144px); }
+.reading { min-width: 0; text-align: center; }
+.temperature { color: var(--ink); font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 900; letter-spacing: -.025em; line-height: 1; text-shadow: 2px 2px var(--black), 3px 4px var(--black); }
+#description { color: var(--yellow); margin-top: 8px; font-size: clamp(1rem, 2vw, 1.45rem); font-weight: 900; text-shadow: 2px 2px var(--black); }
+.metrics { display: grid; align-content: center; gap: 6px; min-width: 0; padding: clamp(12px, 2.6vw, 27px); border-inline-start: 3px solid #5265bb; background: var(--deep); }
+.current.night .metrics { background: #18194b; border-color: #465793; }
+.metrics > div { display: flex; justify-content: space-between; align-items: baseline; gap: 5px 12px; padding-block: 4px; }
+.metrics > div + div { border-top: 1px solid #6378ca; padding-top: 8px; }
+.metrics dt { color: var(--muted); font-weight: 600; }
+.metrics dd { text-align: end; font-weight: 900; font-size: 1.1rem; overflow-wrap: anywhere; }
+/* Angular display numerals are limited to measurements; labels keep Persian body type. */
+.temperature, #apparent, .maximum, .minimum {
+  font-family: Changa, Vazirmatn, Tahoma, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.data-age { margin-top: 5px; padding: 5px 10px; border-bottom: 2px solid #5265bb; background: var(--deep); color: var(--muted); font-size: .8rem; }
+.data-age.stale { background: #602b48; border-color: var(--orange); color: #ffe4c1; font-weight: 800; }
 
-/* Tablets keep balanced rows as the forecast columns narrow. */
+/* Individual forecast tiles use a phosphor-blue ramp, filled art, and a paired high/low reading. */
+.forecast { margin-top: 17px; }
+.forecast ol { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 9px; margin: 0; padding: 11px; list-style: none; background:
+    var(--dither),
+    linear-gradient(#452754, #a96030); }
+.day { min-width: 0; text-align: center; padding: 7px 6px; border: 3px solid; border-color: #adbbfb #7786cd #525bb0 #a0acec; background: linear-gradient(#3b4eb2, #2535a2); box-shadow: inset 0 0 0 1px #192568; }
+.day h3 { color: var(--yellow); font-size: 1rem; font-weight: 900; text-shadow: 2px 2px var(--black); }
+.day:first-child { border-color: #ffea8b #dfac4d #b77c36 #ffdb74; }
+.day-condition { display: grid; justify-items: center; align-content: center; padding-block: 2px 7px; }
+.day .icon { width: 66px; height: 66px; }
+.day-description { min-height: 2.1em; font-weight: 800; font-size: .9rem; line-height: 1.12; align-content: center; overflow-wrap: anywhere; }
+.daily-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.daily-metrics dt { color: var(--muted); font-size: .79rem; }
+.daily-metrics .high dt { color: var(--yellow); }
+.daily-metrics dd { font-size: 1.04rem; font-weight: 800; }
+.rain-chance { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 4px; padding-top: 3px; border-top: 1px solid #8193e4; }
+.rain-chance dd { font-size: .84rem; }
+footer { margin-top: 13px; padding-bottom: 15px; color: var(--muted); font-size: .75rem; }
+
+/* At intermediate widths, balance the tiles across two rows. */
 @media (width < 900px) {
-  .shell { width: calc(100% - 56px); }
+  .shell { width: calc(100% - 44px); }
   .forecast ol { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .day { grid-column: span 3; }
   .day:nth-child(n + 5) { grid-column: span 4; }
 }
 
-/* Phones stack the three instrument rows and all seven forecast days. */
+/* Preserve the same graphic language when the forecast becomes a single stack. */
 @media (width < 600px) {
-  .shell { width: calc(100% - 32px); }
-  .masthead { min-height: 66px; }
-  .brand { gap: 7px; }
-  .brand-mark { width: 31px; height: 31px; }
-  .brand-mark .icon { width: 22px; height: 22px; }
-  .units span { padding-inline: 5px; font-size: .76rem; }
-  .search-panel { margin-block: 13px 15px; }
-  .primary { padding-inline: 8px; }
-  .empty .icon { width: 36px; height: 36px; }
-  .current-main { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .metrics { border-bottom: 0; }
-  .metrics > div { padding-block: 3px; }
-  .metrics dd { font-size: .86rem; }
-  .forecast ol { grid-template-columns: minmax(0, 1fr); }
+  .shell { width: calc(100% - 24px); padding-top: 12px; }
+  .masthead { gap: 7px; padding-bottom: 7px; }
+  .units span { min-height: 44px; padding-inline: 6px; font-size: .76rem; }
+  .search-panel { margin-block: 11px 13px; }
+  .empty h2 { font-size: 1.35rem; }
+  .primary { padding-inline: 9px; }
+  .broadcast-band { min-height: 46px; gap: 3px 7px; }
+  .conditions-screen { grid-template-columns: minmax(0, 1fr); min-height: 0; margin-inline: 5px; }
+  .condition { padding-block: 8px; }
+  .metrics { gap: 3px; padding-block: 8px; border-inline-start: 0; border-top: 2px solid #5265bb; }
+  .metrics > div { padding-block: 2px; }
+  .metrics dt, .metrics dd { font-size: .88rem; }
+  .forecast ol { grid-template-columns: minmax(0, 1fr); padding: 7px; gap: 6px; }
   .day, .day:nth-child(n + 5) { grid-column: auto; }
-  .day { display: grid; grid-template-columns: minmax(72px, .82fr) 36px minmax(104px, 1.4fr); align-items: stretch; gap: 8px; }
-  .day h3 { display: grid; align-items: center; border: 0; }
-  .day .icon { width: 32px; height: 32px; align-self: center; margin: 0; }
-  .daily-metrics { align-self: center; padding: 7px 7px 7px 0; }
+  .day { display: grid; grid-template-columns: minmax(68px, .75fr) minmax(54px, .75fr) minmax(105px, 1.4fr); align-items: center; gap: 5px; }
+  .day h3 { font-size: .9rem; }
+  .day .icon { width: 46px; height: 46px; }
+  .day-condition { padding: 0; }
+  .day-description { font-size: .76rem; }
 }

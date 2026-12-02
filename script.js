@@ -201,6 +201,7 @@ function renderWeather(city, entry, source) {
     time.title = dates.format(date);
     const dailyCondition = weatherCondition(daily.weather_code[index]);
     card.querySelector("svg").setAttribute("aria-label", dailyCondition.label);
+    card.querySelector(".day-description").textContent = dailyCondition.label;
     card.querySelector("use").setAttribute("href", "#icon-" + dailyCondition.icon);
     const probability = daily.precipitation_probability_max[index];
     card.querySelector(".precipitation").textContent =
